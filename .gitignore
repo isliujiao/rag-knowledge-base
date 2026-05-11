@@ -1,0 +1,50 @@
+# Node
+node_modules/
+dist/
+*.log
+npm-debug.log*
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+venv/
+env/
+.venv
+*.egg-info/
+dist/
+build/
+*.egg
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env
+.env
+.env.*
+
+# Java / Maven
+*.class
+*.jar
+*.war
+*.ear
+target/
+*.log
+
+# Large model files / data
+*.bin
+*.safetensors
+*.gguf
+data/
+vectordb/
+chroma/

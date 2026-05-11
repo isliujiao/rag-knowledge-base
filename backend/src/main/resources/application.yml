@@ -1,0 +1,31 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: rag-knowledge-base
+
+rag:
+  # 默认文档库路径 - 改为已存在的演示目录
+  docs-path: "C:/knowledge-docs"
+  # 文档分块大小 (字符数)
+  chunk-size: 500
+  # 分块重叠大小
+  chunk-overlap: 50
+  # 检索返回的最大相关块数
+  max-results: 5
+  # 使用本地Embedding模型 (true=无需API Key, false=使用OpenAI Embedding)
+  use-local-embedding: true
+  # 大模型配置 - 支持 openai / qwen / mock
+  llm-provider: qwen
+  # OpenAI/通义千问 API Key (mock模式下可留空)
+  api-key: ${LLM_API_KEY:sk-92cff5b3df454f6186ed7da5e91b01d9}
+  # API Base URL (通义千问用: https://dashscope.aliyuncs.com/compatible-mode/v1)
+  api-base-url: ${LLM_API_BASE_URL:https://dashscope.aliyuncs.com/compatible-mode/v1}
+  # 模型名称 (通义千问推荐: qwen-turbo, qwen-plus, qwen-max)
+  model-name: ${LLM_MODEL_NAME:qwen-turbo}
+
+logging:
+  level:
+    com.rag: DEBUG
+    dev.langchain4j: INFO

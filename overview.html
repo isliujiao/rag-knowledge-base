@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAG 知识库问答系统 - 项目概览</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --primary: #4f6ef7;
+  --primary-light: #eef0ff;
+  --surface: #fff;
+  --surface-2: #f8f9fb;
+  --border: #e4e7ed;
+  --text: #1a1d23;
+  --text-2: #5e6470;
+  --text-3: #9099a8;
+  --green: #22c55e;
+  --green-bg: #f0fdf4;
+  --amber: #f59e0b;
+  --amber-bg: #fffbeb;
+  --red: #ef4444;
+  --radius: 12px;
+}
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif; background: #f0f2f5; color: var(--text); }
+.container { max-width: 960px; margin: 0 auto; padding: 32px 16px; }
+
+/* Hero */
+.hero { background: var(--surface); border-radius: 20px; padding: 40px 40px 32px; border: 1px solid var(--border); margin-bottom: 24px; }
+.hero-badge { display: inline-flex; align-items: center; gap: 6px; background: var(--primary-light); color: var(--primary); padding: 4px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; margin-bottom: 16px; }
+.hero h1 { font-size: 28px; font-weight: 800; margin-bottom: 10px; }
+.hero p { color: var(--text-2); font-size: 15px; line-height: 1.7; max-width: 600px; margin-bottom: 24px; }
+.tech-stack { display: flex; gap: 8px; flex-wrap: wrap; }
+.tech-tag { padding: 5px 14px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 20px; font-size: 12px; font-weight: 600; color: var(--text-2); }
+
+/* Stats */
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
+.stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+.stat-label { font-size: 12px; color: var(--text-3); margin-bottom: 8px; }
+.stat-value { font-size: 22px; font-weight: 800; color: var(--text); }
+.stat-sub { font-size: 11px; color: var(--text-3); margin-top: 2px; }
+
+/* Grid */
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
+.card h3 { font-size: 15px; font-weight: 700; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+.card h3 .icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
+
+/* Flow */
+.flow { display: flex; flex-direction: column; gap: 0; }
+.flow-item { display: flex; align-items: flex-start; gap: 12px; }
+.flow-step { display: flex; flex-direction: column; align-items: center; flex-shrink: 0; }
+.step-dot { width: 28px; height: 28px; border-radius: 50%; background: var(--primary); color: white; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.step-line { width: 2px; height: 24px; background: var(--border); margin-top: 0; }
+.flow-item:last-child .step-line { display: none; }
+.flow-content { padding: 2px 0 24px; }
+.flow-title { font-size: 13px; font-weight: 600; margin-bottom: 2px; }
+.flow-desc { font-size: 12px; color: var(--text-2); line-height: 1.5; }
+
+/* File tree */
+.file-tree { font-size: 12px; font-family: 'Fira Code', monospace; color: var(--text-2); line-height: 1.9; background: #1e1e2e; padding: 16px; border-radius: 10px; color: #cdd6f4; overflow-x: auto; }
+.file-tree .dir { color: #89b4fa; }
+.file-tree .file { color: #a6e3a1; }
+.file-tree .comment { color: #6c7086; }
+
+/* API */
+.api-list { display: flex; flex-direction: column; gap: 8px; }
+.api-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: var(--surface-2); border-radius: 8px; }
+.api-method { padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 800; flex-shrink: 0; }
+.method-post { background: #fffbeb; color: #b45309; }
+.method-get { background: #ecfdf5; color: #065f46; }
+.api-path { font-size: 12px; font-family: monospace; color: var(--primary); flex: 1; }
+.api-desc { font-size: 11px; color: var(--text-3); }
+
+/* Config */
+.config-block { background: #1e1e2e; border-radius: 10px; padding: 16px; overflow-x: auto; }
+.config-block pre { font-family: 'Fira Code', monospace; font-size: 12px; line-height: 1.8; color: #cdd6f4; }
+.config-block .key { color: #89b4fa; }
+.config-block .val { color: #a6e3a1; }
+.config-block .comment-line { color: #6c7086; }
+
+/* Quick start */
+.steps-list { display: flex; flex-direction: column; gap: 12px; }
+.step-row { display: flex; gap: 12px; align-items: flex-start; }
+.step-badge { width: 24px; height: 24px; border-radius: 50%; background: var(--primary); color: white; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+.step-detail strong { display: block; font-size: 13px; margin-bottom: 2px; }
+.step-detail p { font-size: 12px; color: var(--text-2); }
+.step-detail code { background: var(--surface-2); border: 1px solid var(--border); padding: 1px 6px; border-radius: 4px; font-family: monospace; font-size: 11px; color: var(--primary); }
+
+/* Footer */
+.footer { text-align: center; color: var(--text-3); font-size: 12px; padding: 24px 0; }
+
+@media (max-width: 700px) {
+  .stats { grid-template-columns: 1fr 1fr; }
+  .grid2 { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-badge">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+      RAG 知识库问答系统
+    </div>
+    <h1>📚 智能文档问答系统</h1>
+    <p>基于检索增强生成（RAG）架构，将本地文档向量化入库，通过语义相似度检索相关上下文，结合大模型生成精准回答。支持 PDF、DOCX、TXT、Markdown 等多种格式，无需云服务，可完全本地化部署。</p>
+    <div class="tech-stack">
+      <span class="tech-tag">☕ Java 17</span>
+      <span class="tech-tag">🍃 Spring Boot 3.2</span>
+      <span class="tech-tag">⛓ LangChain4j 0.31</span>
+      <span class="tech-tag">💚 Vue 3</span>
+      <span class="tech-tag">⚡ Vite 5</span>
+      <span class="tech-tag">🤖 all-MiniLM-L6-v2</span>
+      <span class="tech-tag">📡 SSE 流式输出</span>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats">
+    <div class="stat-card">
+      <div class="stat-label">支持格式</div>
+      <div class="stat-value">4+</div>
+      <div class="stat-sub">PDF / DOCX / TXT / MD</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Embedding 模型</div>
+      <div class="stat-value">本地</div>
+      <div class="stat-sub">无需 API Key</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">响应方式</div>
+      <div class="stat-value">SSE</div>
+      <div class="stat-sub">流式实时输出</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">向量数据库</div>
+      <div class="stat-value">内存</div>
+      <div class="stat-sub">可换 Chroma / Weaviate</div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <!-- RAG流程 -->
+    <div class="card">
+      <h3>
+        <span class="icon" style="background:#eef0ff; color:#4f6ef7">→</span>
+        RAG 数据流
+      </h3>
+      <div class="flow">
+        <div class="flow-item">
+          <div class="flow-step">
+            <div class="step-dot">1</div>
+            <div class="step-line"></div>
+          </div>
+          <div class="flow-content">
+            <div class="flow-title">文档解析</div>
+            <div class="flow-desc">PDFBox / POI 解析本地文档，提取纯文本内容</div>
+          </div>
+        </div>
+        <div class="flow-item">
+          <div class="flow-step">
+            <div class="step-dot">2</div>
+            <div class="step-line"></div>
+          </div>
+          <div class="flow-content">
+            <div class="flow-title">文本分块 (Chunking)</div>
+            <div class="flow-desc">递归分割，每块 500 字符，重叠 50 字符</div>
+          </div>
+        </div>
+        <div class="flow-item">
+          <div class="flow-step">
+            <div class="step-dot">3</div>
+            <div class="step-line"></div>
+          </div>
+          <div class="flow-content">
+            <div class="flow-title">向量化 (Embedding)</div>
+            <div class="flow-desc">all-MiniLM-L6-v2 离线模型生成语义向量</div>
+          </div>
+        </div>
+        <div class="flow-item">
+          <div class="flow-step">
+            <div class="step-dot">4</div>
+            <div class="step-line"></div>
+          </div>
+          <div class="flow-content">
+            <div class="flow-title">相似度检索</div>
+            <div class="flow-desc">Cosine 余弦相似度检索 Top-K 相关片段</div>
+          </div>
+        </div>
+        <div class="flow-item">
+          <div class="flow-step">
+            <div class="step-dot">5</div>
+          </div>
+          <div class="flow-content">
+            <div class="flow-title">LLM 生成回答</div>
+            <div class="flow-desc">拼接上下文 + 用户问题，通过 LLM 生成回答</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 快速启动 -->
+    <div class="card">
+      <h3>
+        <span class="icon" style="background:#f0fdf4; color:#22c55e">▶</span>
+        快速启动
+      </h3>
+      <div class="steps-list">
+        <div class="step-row">
+          <div class="step-badge">1</div>
+          <div class="step-detail">
+            <strong>配置 API Key</strong>
+            <p>编辑 <code>application.yml</code> 填入 OpenAI 或通义千问 API Key</p>
+          </div>
+        </div>
+        <div class="step-row">
+          <div class="step-badge">2</div>
+          <div class="step-detail">
+            <strong>启动后端</strong>
+            <p><code>cd backend && mvn spring-boot:run</code></p>
+          </div>
+        </div>
+        <div class="step-row">
+          <div class="step-badge">3</div>
+          <div class="step-detail">
+            <strong>启动前端</strong>
+            <p><code>cd frontend && npm install && npm run dev</code></p>
+          </div>
+        </div>
+        <div class="step-row">
+          <div class="step-badge">4</div>
+          <div class="step-detail">
+            <strong>Windows 一键启动</strong>
+            <p>双击 <code>start.bat</code> 自动启动前后端</p>
+          </div>
+        </div>
+        <div class="step-row">
+          <div class="step-badge">5</div>
+          <div class="step-detail">
+            <strong>访问系统</strong>
+            <p>打开 <code>http://localhost:3000</code></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <!-- API 接口 -->
+    <div class="card">
+      <h3>
+        <span class="icon" style="background:#fffbeb; color:#b45309">⚡</span>
+        REST API 接口
+      </h3>
+      <div class="api-list">
+        <div class="api-item">
+          <span class="api-method method-post">POST</span>
+          <span class="api-path">/api/docs/index</span>
+          <span class="api-desc">文档向量化入库</span>
+        </div>
+        <div class="api-item">
+          <span class="api-method method-get">GET</span>
+          <span class="api-path">/api/docs/list</span>
+          <span class="api-desc">列出文档列表</span>
+        </div>
+        <div class="api-item">
+          <span class="api-method method-get">GET</span>
+          <span class="api-path">/api/docs/status</span>
+          <span class="api-desc">系统状态</span>
+        </div>
+        <div class="api-item">
+          <span class="api-method method-post">POST</span>
+          <span class="api-path">/api/chat/ask</span>
+          <span class="api-desc">同步问答</span>
+        </div>
+        <div class="api-item">
+          <span class="api-method method-get">GET</span>
+          <span class="api-path">/api/chat/stream</span>
+          <span class="api-desc">SSE 流式问答</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 项目结构 -->
+    <div class="card">
+      <h3>
+        <span class="icon" style="background:#fef2f2; color:#ef4444">📁</span>
+        核心代码结构
+      </h3>
+      <div class="file-tree">
+<span class="dir">backend/src/main/java/com/rag/knowledge/</span>
+├── <span class="file">RagKnowledgeBaseApplication.java</span>
+├── <span class="dir">config/</span>
+│   └── <span class="file">RagConfig.java</span>          <span class="comment"># Embedding+CORS配置</span>
+├── <span class="dir">service/</span>
+│   ├── <span class="file">DocumentService.java</span>    <span class="comment"># 文档解析+向量化</span>
+│   ├── <span class="file">RetrievalService.java</span>   <span class="comment"># 相似度检索</span>
+│   └── <span class="file">QaService.java</span>          <span class="comment"># RAG问答+SSE流</span>
+└── <span class="dir">controller/</span>
+    ├── <span class="file">ChatController.java</span>     <span class="comment"># 问答API</span>
+    └── <span class="file">DocumentController.java</span> <span class="comment"># 文档管理API</span>
+
+<span class="dir">frontend/src/</span>
+├── <span class="file">App.vue</span>                  <span class="comment"># 主布局+对话</span>
+└── <span class="dir">components/</span>
+    ├── <span class="file">DocConfig.vue</span>        <span class="comment"># 文档库配置</span>
+    └── <span class="file">ChatMessage.vue</span>      <span class="comment"># 消息气泡</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 配置示例 -->
+  <div class="card" style="margin-bottom: 24px;">
+    <h3>
+      <span class="icon" style="background:#ecfeff; color:#0891b2">⚙</span>
+      application.yml 关键配置
+    </h3>
+    <div class="config-block">
+      <pre><span class="key">langchain4j</span>:
+  <span class="key">open-ai</span>:
+    <span class="key">chat-model</span>:
+      <span class="key">api-key</span>: <span class="val">sk-your-key</span>          <span class="comment-line"># OpenAI 或兼容接口Key</span>
+      <span class="key">base-url</span>: <span class="val">https://api.openai.com/v1</span>  <span class="comment-line"># 通义: dashscope.aliyuncs.com/...</span>
+      <span class="key">model-name</span>: <span class="val">gpt-3.5-turbo</span>   <span class="comment-line"># 通义: qwen-plus</span>
+
+<span class="key">rag</span>:
+  <span class="key">docs-path</span>: <span class="val">C:/knowledge-docs</span>   <span class="comment-line"># 默认文档目录</span>
+  <span class="key">chunk-size</span>: <span class="val">500</span>               <span class="comment-line"># 分块大小(字符)</span>
+  <span class="key">chunk-overlap</span>: <span class="val">50</span>            <span class="comment-line"># 分块重叠</span>
+  <span class="key">max-results</span>: <span class="val">5</span>               <span class="comment-line"># 检索Top-K</span>
+  <span class="key">use-local-embedding</span>: <span class="val">true</span>    <span class="comment-line"># true=离线Embedding，无需API</span></pre>
+    </div>
+  </div>
+
+  <div class="footer">
+    RAG 知识库问答系统 · Java 17 + Spring Boot 3 + LangChain4j + Vue 3 · 项目生成于 2026-05-10
+  </div>
+</div>
+</body>
+</html>
